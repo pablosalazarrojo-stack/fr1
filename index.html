@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FR1 · Estrategia y fondeo</title>
+<meta name="claude:search" content="Sitio web de FR1, una boutique de consultoría en estrategia y fondeo para fundadores y fondos que levantan capital. Tiene una página principal con la firma, su proceso en cinco etapas, sus áreas de experiencia, el equipo y contacto, y una página aparte sobre industrias creativas o economía naranja con cifras de México y el mundo, que incluye el Estudio Influencers+: datos del mercado de influencers, un diagrama del ecosistema y 15 preguntas de entrevista. Diseño de auto deportivo: fibra de carbono, titanio cepillado y naranja anodizado, con tipografía condensada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a firm's website: consultancy rigour with the confidence of a sports brand
+   IDEA   a performance car: carbon-fibre body, brushed-titanium trim, signal-orange anodised details, racing stripes
+   PICTURE home: a race track with the five stages and the strategy and funding lanes crossing; creative page: growth bars, culture vs economy
+   COLOUR carbon #101216 and paper #F1EEE8 bands, titanium greys as trim, orange #FF5B1A as the one accent
+   TYPE   Barlow Condensed 800 italic for display, Newsreader for statements, Archivo for text
+   LAYOUT two views on one page (home, industrias creativas); laptop: title left, picture right; phone: stacked, nav slides sideways */
+:root{color-scheme:light dark;--ink:#101216;--paper:#F1EEE8;--orange:#FF5B1A;--od:#C2410C;--gray:#5E6168;--soft:#A2A6AD;--rule:#CFC9BD;--ink2:#1A1D22;
+--ti:linear-gradient(135deg,#6F757D 0%,#C9CED4 22%,#8C9299 40%,#E2E5E8 55%,#7A8088 75%,#B4B9BF 100%);
+--brush:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px);
+--carbon:linear-gradient(27deg,#15171B 5px,transparent 5px) 0 5px,linear-gradient(207deg,#15171B 5px,transparent 5px) 10px 0,linear-gradient(27deg,#202329 5px,transparent 5px) 0 10px,linear-gradient(207deg,#202329 5px,transparent 5px) 10px 5px,linear-gradient(90deg,#1A1C21 10px,transparent 10px),linear-gradient(#1C1F24 25%,#17191D 25%,#17191D 50%,transparent 50%,transparent 75%,#23262C 75%,#23262C);
+--anod:linear-gradient(180deg,#FF8A4F 0%,#FF5B1A 48%,#E4480C 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.band{position:relative;padding-block:clamp(52px,7vw,108px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.carbon{background:var(--carbon);background-color:#131519;background-size:20px 20px;color:var(--paper)}
+.carbon::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 85% 0%,rgba(255,255,255,.09),transparent 55%),linear-gradient(180deg,rgba(16,18,22,.35),rgba(16,18,22,.75));pointer-events:none}
+.paper{background:var(--paper);background-image:repeating-linear-gradient(0deg,rgba(16,18,22,.022) 0 1px,transparent 1px 3px)}
+.ti-band{background:#DADDE0;background-image:var(--brush),linear-gradient(160deg,#EEF0F1 0%,#C9CDD1 45%,#E6E8EA 70%,#C3C7CC 100%)}
+.disp{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;letter-spacing:-.01em;line-height:.9;text-transform:uppercase}
+h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.kick{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;color:var(--od);margin:0 0 14px}
+.carbon .kick{color:var(--orange)}
+.kick i{width:22px;height:8px;background:var(--anod);transform:skewX(-20deg);flex:none}
+.lead{font-family:Newsreader,Georgia,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.3;margin:0 0 24px;max-width:34em}
+.carbon .lead{color:#D9D6CF}
+p{margin:0 0 14px;max-width:68ch}
+header{position:sticky;top:0;z-index:20;background:rgba(14,16,19,.9);backdrop-filter:blur(10px);color:var(--paper)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ti);opacity:.7}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);height:62px}
+.logo{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:30px;text-decoration:none;line-height:1;flex:none}
+.logo span{color:var(--orange)}
+.links{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font-size:15px;font-weight:500;padding:10px 11px;color:#D9D6CF;min-height:44px;display:flex;align-items:center}
+.links a:hover{color:#fff}
+.links a.on{color:var(--paper);box-shadow:inset 0 -3px 0 var(--orange)}
+.links a.chip{margin-left:8px;min-height:36px;padding:6px 14px;color:var(--ink);font-weight:700;background:var(--brush),var(--ti);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 0 #000}
+.links a.chip.on{background:var(--anod);color:var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:var(--anod);color:var(--ink);font-weight:700;text-decoration:none;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 0 #8A2C06}
+.btn:hover{filter:brightness(1.07)}
+.btn.ti{background:var(--brush),var(--ti);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 #3A3D43}
+.btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px #4A4E55}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--paper)}
+.stripes{position:absolute;top:0;bottom:0;right:clamp(16px,7vw,120px);width:46px;display:flex;gap:10px;pointer-events:none}
+.stripes i{display:block;width:10px;background:var(--anod)}.stripes i+i{width:26px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.big{font-size:clamp(110px,17vw,230px);margin:0 0 10px;color:var(--paper);line-height:.82;text-shadow:0 2px 0 #000}
+.big span{color:transparent;background:var(--anod);-webkit-background-clip:text;background-clip:text;text-shadow:none}
+.hero h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.hero p{color:#C9CBD0;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.bezel{position:relative;padding:8px;background:var(--brush),var(--ti);box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7);justify-self:end;width:100%;max-width:560px;z-index:1}
+.track{position:relative;aspect-ratio:1/1.02;width:100%;background:#15171B}
+.track svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 34px}
+.route{border:2px solid var(--ink);padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.35)}
+.route .n{font-size:52px;color:var(--od)}
+.route b{font-size:19px;line-height:1.25}
+.route small{font-size:15px;color:var(--gray)}
+.route.hot{background:var(--anod);border-color:#E4480C}
+.route.hot .n,.route.hot small{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cf{background:var(--carbon);background-color:#131519;background-size:20px 20px}
+.not{color:#D9D6CF;padding:28px 30px;display:grid;gap:22px;border-top:4px solid transparent;border-image:var(--ti) 1}
+.not h3{margin:0 0 6px;font-size:clamp(28px,3vw,38px);color:var(--paper);text-decoration:line-through;text-decoration-color:var(--orange);text-decoration-thickness:4px}
+.not p{margin:0;font-size:16px}
+.tec{border-left:4px solid var(--orange);padding:6px 0 6px 16px;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:30px}
+.step{background:rgba(26,29,34,.82);border-top:5px solid transparent;border-image:var(--ti) 1;padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.step.last{border-image:var(--anod) 1}
+.step .n{font-size:58px;color:var(--orange)}
+.step h3{margin:0;font-size:19px;line-height:1.2;color:var(--paper)}
+.step ul,.col ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.step li{font-size:15px;line-height:1.4;color:#C9CBD0;padding-left:14px;position:relative}
+.step li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;background:var(--orange)}
+.venn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.bar{padding:12px 20px;font-size:clamp(30px,3.4vw,44px)}
+.bar.e{grid-column:span 2;color:var(--paper)}
+.bar.f{grid-column:2 / span 2;background:var(--anod);color:var(--ink);text-align:right}
+.col{padding:20px 4px 0}
+.col.mid{background:var(--brush),linear-gradient(160deg,#E7E9EB,#C9CDD1);padding:20px}
+.col h4{margin:0 0 12px;font-size:15px;color:var(--gray);font-weight:700}
+.col ul{gap:12px}
+.col li{padding-left:22px;position:relative;font-size:17px;line-height:1.4}
+.col li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;background:var(--sq)}
+.col.e{--sq:var(--ink)}.col.f{--sq:var(--orange)}.col.mid{--sq:linear-gradient(135deg,var(--ink) 50%,var(--orange) 50%)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:30px}
+.p{background:rgba(255,255,255,.45);border-top:8px solid transparent;border-image:var(--anod) 1;padding:18px 20px 20px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(16,18,22,.12)}
+.p .name{font-size:clamp(34px,3.4vw,44px);margin:0 0 8px}
+.p .role{font-weight:700;color:var(--od);font-size:15px;margin:0 0 12px}
+.p p{font-size:16px}
+.p .adds{margin-top:auto;color:#D9D6CF;padding:14px 16px;font-size:15px}
+.p .adds b{display:block;margin-bottom:2px;color:var(--orange)}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.facts li{font-size:13px;font-weight:700;padding:4px 9px;white-space:nowrap;background:var(--brush),var(--ti);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.contact{background:var(--brush),var(--anod);color:var(--ink)}
+.contact h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;text-transform:uppercase;font-size:clamp(48px,7vw,96px);line-height:.92;letter-spacing:-.01em}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.who{color:var(--paper);padding:18px 20px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.who b{font-size:18px}
+.who a{color:var(--orange);font-weight:500;overflow-wrap:anywhere;text-decoration:none;min-height:32px;display:flex;align-items:center}
+.who a:hover{text-decoration:underline}
+.crhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.crhero h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.crhero .tagline{font-size:clamp(64px,10vw,128px);margin:0 0 12px;color:transparent;background:var(--anod);-webkit-background-clip:text;background-clip:text}
+.gauge{position:relative;background:var(--brush),var(--ti);padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:1}
+.gauge .in{padding:26px 24px 22px;color:var(--paper)}
+.gauge h3{margin:0 0 4px;font-size:15px;font-weight:700;color:#D9D6CF}
+.gauge .big2{font-size:clamp(70px,9vw,112px);color:var(--orange);margin:0 0 18px}
+.gauge .big2 small{font-size:.32em;color:var(--paper);letter-spacing:0}
+.gb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;align-items:center;gap:10px;margin:10px 0}
+.gb span{font-size:14px;color:#C9CBD0}
+.gb b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:24px;text-align:right;white-space:nowrap}
+.gb .tr{height:22px;background:rgba(255,255,255,.06);position:relative}
+.gb .fl{position:absolute;inset:0 auto 0 0;background:var(--anod)}
+.gb .fl.t{background:var(--brush),var(--ti)}
+.gauge .note{font-size:13px;color:var(--soft);margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:6px}
+.blk{background:rgba(26,29,34,.85);padding:24px 24px 26px;border-top:5px solid transparent;border-image:var(--ti) 1;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.blk h3{margin:0 0 12px;font-size:clamp(26px,2.6vw,34px);color:var(--paper)}
+.blk p{color:#C9CBD0;font-size:16px}
+.blk.a{grid-column:span 5}.blk.b{grid-column:span 7}.blk.c{grid-column:span 5}.blk.d{grid-column:span 7;border-image:var(--anod) 1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.tags li{font-size:14px;font-weight:500;border:1.5px solid #4A4E55;color:var(--paper);padding:4px 10px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin:6px 0 14px}
+.num b{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:clamp(36px,3.8vw,52px);line-height:.95;color:var(--orange);white-space:nowrap}
+.num span{display:block;font-size:14px;color:#C9CBD0;line-height:1.35;margin-top:4px}
+.stk{display:flex;height:30px;margin:8px 0 8px;box-shadow:inset 0 0 0 1px #3A3D43}
+.stk div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:#C9CBD0;margin:0 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.why div{background:rgba(255,255,255,.5);padding:18px 18px 20px;border-top:5px solid transparent;border-image:var(--anod) 1;box-shadow:0 10px 30px rgba(16,18,22,.12)}
+.why .n{display:block;font-size:44px;color:var(--od);margin-bottom:8px}
+.why b{display:block;font-size:18px;margin-bottom:6px}
+.why span{font-size:15px;color:#3A3D43;line-height:1.45}
+.src{font-size:13px;color:var(--soft);margin-top:22px;max-width:none}
+.src a{color:#D9D6CF}
+footer{background:#0C0D10;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer .logo{color:var(--paper)}
+
+/* influencers+ */
+.plus{color:var(--orange)}
+.inf h2 .disp{font-size:1.25em}
+.box{background:rgba(26,29,34,.85);border-top:5px solid transparent;border-image:var(--ti) 1;padding:24px 24px 26px;margin-top:26px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.box .nums{grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr))}
+.box h3{margin:0 0 14px;font-size:clamp(26px,2.6vw,34px);color:var(--paper)}
+.box p{color:#C9CBD0}
+.eco{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:18px 0 6px;align-items:stretch}
+.node{position:relative;padding:14px 14px 16px;background:#22252B;border:1px solid #3A3D43;margin-right:22px}
+.node:last-child{margin-right:0}
+.node::after{content:"";position:absolute;right:-19px;top:50%;width:14px;height:14px;background:var(--orange);clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%)}
+.node:last-child::after{display:none}
+.node b{display:block;color:var(--paper);font-size:16px;line-height:1.2;margin-bottom:6px}
+.node span{display:block;font-size:13.5px;color:#A9ADB4;line-height:1.35}
+.node.hub{background:var(--anod);border-color:#E4480C}
+.node.hub b,.node.hub span{color:var(--ink)}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:12px 22px 4px 0;padding:10px 14px;border:1.5px dashed #4A4E55;color:#C9CBD0;font-size:14px}
+.loop b{color:var(--orange);white-space:nowrap}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.side div{background:var(--brush),var(--ti);color:var(--ink);padding:10px 14px;font-size:14px}
+.side b{display:block;font-size:15px}
+.fun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 4px}
+.fun div{padding:12px 14px;color:var(--ink);font-weight:700;font-size:15px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%)}
+.fun div:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.fun span{display:block;font-weight:500;font-size:13px}
+.qs{counter-reset:q;list-style:none;margin:6px 0 0;padding:0;columns:2 22em;column-gap:28px}
+.qs li{counter-increment:q;break-inside:avoid;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid #3A3D43;font-size:16px;color:#E4E2DD}
+.qs li::before{content:counter(q,decimal-leading-zero);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:26px;line-height:1;color:var(--orange)}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.copy{min-height:44px;padding:0 16px;border:0;font:700 15px Archivo,sans-serif;cursor:pointer;background:var(--brush),var(--ti);color:var(--ink)}
+.copy:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:980px){.eco{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.node:nth-child(3n)::after{display:none}.node:nth-child(3n){margin-right:0}}
+@media(max-width:560px){.eco{grid-template-columns:minmax(0,1fr);row-gap:22px}.node{margin-right:0}.node::after,.node:nth-child(3n)::after{display:block;right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%) rotate(90deg)}.node:last-child::after{display:none}.loop{margin-right:0}.side,.fun{grid-template-columns:minmax(0,1fr)}.fun div,.fun div:first-child{clip-path:none}}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step.last{grid-column:span 2}.blk.a,.blk.b,.blk.c,.blk.d{grid-column:span 12}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.crhero .wrap{grid-template-columns:minmax(0,1fr)}.bezel{justify-self:center;max-width:460px}.track{aspect-ratio:1.2/1}.two{grid-template-columns:minmax(0,1fr)}.stripes{right:12px;width:30px;gap:6px}.stripes i{width:6px}.stripes i+i{width:18px}}
+@media(max-width:760px){.team,.people{grid-template-columns:minmax(0,1fr)}.routes{grid-template-columns:minmax(0,1fr)}.venn{grid-template-columns:minmax(0,1fr)}.bar.e,.bar.f{grid-column:auto;text-align:left}.col{padding:16px 0 6px}.col.mid{padding:16px}.venn .bar.f{order:4}.venn .col.f{order:5}.venn .col.mid{order:3}.links a{font-size:14px;padding:10px 8px}.nav{gap:10px}}
+@media(max-width:520px){.steps,.why{grid-template-columns:minmax(0,1fr)}.step.last{grid-column:auto}.blk{padding:20px 18px 22px}.gb{grid-template-columns:6.5em minmax(0,1fr) 3.2em}.stripes{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#inicio" aria-label="FR1, inicio">FR<span>1</span></a>
+    <div class="links" id="links">
+      <a href="#somos">Quiénes somos</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#creativas" class="chip">Industrias creativas</a>
+    </div>
+  </nav>
+</header>
+
+<main id="v-home">
+<section class="band carbon hero" id="inicio">
+  <div class="stripes" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap">
+    <div>
+      <p class="big disp">FR<span>1</span></p>
+      <h1>Boutique de consultoría en estrategia y fondeo.</h1>
+      <p>Acompañamos a fundadores y administradores de fondos que están levantando capital: ordenamos su estrategia, los acercamos a los inversionistas adecuados y convertimos cada reunión en aprendizaje para la siguiente.</p>
+      <div class="cta">
+        <a class="btn" href="#contacto">Hablemos</a>
+        <a class="btn ghost" href="#proceso">Cómo trabajamos</a>
+      </div>
+    </div>
+    <div class="bezel"><div class="track" aria-label="Pista del proceso de FR1: cinco etapas, del diagnóstico al cierre, con los carriles de estrategia y fondeo que se cruzan"><svg id="trk" aria-hidden="true"></svg></div></div>
+  </div>
+</section>
+
+<section class="band paper" id="somos">
+  <div class="wrap">
+    <div class="kick"><i></i>Quiénes somos</div>
+    <h2>Estrategia y fondeo, en el orden que cada proyecto necesita.</h2>
+    <p class="lead">Somos tres socios que vienen del capital de riesgo, la regulación del sistema financiero y las finanzas corporativas.</p>
+    <div class="routes">
+      <div class="route"><span class="n disp">01</span><b>Estrategia → fondeo</b><small>Primero se ordena el negocio; después se sale al mercado de capital.</small></div>
+      <div class="route"><span class="n disp">02</span><b>Fondeo → estrategia</b><small>La ronda ya está en marcha y la estrategia se ajusta con lo que dicen los inversionistas.</small></div>
+      <div class="route hot"><span class="n disp">03</span><b>Ambos en paralelo</b><small>Estrategia y levantamiento avanzan juntos y se alimentan entre sí.</small></div>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="disp" style="font-size:clamp(30px,3vw,40px);margin:0 0 14px">Lo que no somos</h3>
+        <p>Nuestro papel es enseñar, conectar y acompañar. La operación y las decisiones de inversión son siempre de nuestros clientes y de sus inversionistas.</p>
+        <p class="tec">FR1 es una consultoría que opera bajo la estructura administrativa del Tecnológico de Monterrey.</p>
+      </div>
+      <div class="not cf">
+        <div><h3 class="disp">Banca de inversión</h3><p>No colocamos valores ni actuamos como intermediario, y no avalamos la calidad de las inversiones, ni con la marca del Tecnológico de Monterrey ni con la nuestra.</p></div>
+        <div><h3 class="disp">Operadores del día a día</h3><p>Lo táctico y lo operativo lo resuelve el equipo del cliente. Nosotros aportamos estrategia, red y criterio.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band carbon" id="proceso">
+  <div class="wrap">
+    <div class="kick"><i></i>Cómo trabajamos</div>
+    <h2>Cinco etapas, del diagnóstico al cierre de la ronda.</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band paper" id="experiencia">
+  <div class="wrap">
+    <div class="kick"><i></i>Áreas de experiencia</div>
+    <h2>Dos frentes que se cruzan en el centro.</h2>
+    <p class="lead">Nuestra experiencia cubre la estrategia, el fondeo y el punto donde los dos se juntan.</p>
+    <div class="venn">
+      <div class="bar e cf disp">Estrategia</div><div></div>
+      <div></div><div class="bar f disp">Fondeo</div>
+      <div class="col e"><h4>Solo estrategia</h4><ul>
+        <li>Revisar sus fundamentales</li>
+        <li>Entender sus single unit economics</li>
+        <li>Revisar su estrategia de crecimiento y redefinirla si hace falta</li></ul></div>
+      <div class="col mid"><h4>Estrategia y fondeo</h4><ul>
+        <li>Armar presentaciones y propuestas congruentes con su realidad</li>
+        <li>Cuidar que el uso de fondos propuesto tenga sentido con la estrategia de mediano plazo</li></ul></div>
+      <div class="col f"><h4>Solo fondeo</h4><ul>
+        <li>Identificar posibles fuentes de fondeo</li>
+        <li>Revisar su valuación</li>
+        <li>Llegar a los inversionistas adecuados</li>
+        <li>Entender el feedback de los inversionistas</li>
+        <li>Administrar su roadshow</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ti-band" id="equipo">
+  <div class="wrap">
+    <div class="kick"><i></i>Equipo</div>
+    <h2>Tres perfiles que se complementan.</h2>
+    <div class="team">
+      <article class="p">
+        <h3 class="name disp">Gabriela<br>Ríos García</h3>
+        <p class="role">Contaduría y finanzas · Regulación de servicios de inversión</p>
+        <ul class="facts"><li>18 años en la CNBV</li><li>86 intermediarios supervisados</li><li>IOSCO</li></ul>
+        <p>Directora del Programa de Contaduría Pública y Finanzas del Tecnológico de Monterrey, Campus Ciudad de México, y fundadora de GRAM Mentors. En la Comisión Nacional Bancaria y de Valores llegó a ser Directora General Adjunta de Supervisión de Conducta de Participantes del Mercado. Maestra en Finanzas por EGADE y Máster en Banca y Finanzas por la Universidad Pompeu Fabra; estudió en el ITAM con el mejor promedio de su generación.</p>
+        <div class="adds cf"><b>Lo que aporta</b>Rigor regulatorio y la mirada de un inversionista institucional al revisar un vehículo de inversión.</div>
+      </article>
+      <article class="p">
+        <h3 class="name disp">Miguel Ángel<br>Castro Morales</h3>
+        <p class="role">Administración financiera · Mercados de capital y deuda</p>
+        <ul class="facts"><li>Doctor, EGADE</li><li>Comité de riesgos, Valzer VC</li><li>FinTech</li></ul>
+        <p>Director de la Licenciatura en Administración Financiera del Tecnológico de Monterrey, Campus Ciudad de México. Doctor en Ciencias Financieras y Maestro en Finanzas por EGADE Business School. Fue cofundador y miembro del comité de riesgos de Valzer, venture capital de etapa temprana, y asesoró a Flatstone Capital Advisors (Canadá) en una emisión de security tokens para levantar capital.</p>
+        <div class="adds cf"><b>Lo que aporta</b>Análisis de inversiones, valuación de activos alternativos y una lectura cuantitativa del riesgo.</div>
+      </article>
+      <article class="p">
+        <h3 class="name disp">Pablo<br>Salazar Rojo</h3>
+        <p class="role">Innovación y emprendimiento · Capital de riesgo</p>
+        <ul class="facts"><li>Fondo de US$39 M</li><li>200+ empresas</li><li>Kauffman Fellow</li></ul>
+        <p>Director del Programa de Emprendimiento e Innovación del Tecnológico de Monterrey, Campus Ciudad de México. Cofundó y dirigió Naranya Ventures / NXTP Labs, que invirtió en más de 200 empresas y tuvo 9 salidas; fue Principal del fondo IGNIA y trabajó en McKinsey &amp; Company. Joven Líder Global del Foro Económico Mundial, MBA por London Business School y mentor de Endeavor desde 2006.</p>
+        <div class="adds cf"><b>Lo que aporta</b>Experiencia levantando y administrando un fondo de venture capital, y relación con family offices e inversionistas institucionales.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Estás levantando capital?</h2>
+    <p class="lead" style="margin-bottom:6px">Platiquemos sobre tu ronda y veamos por dónde conviene entrar: estrategia, fondeo o ambos.</p>
+    <div class="people">
+      <div class="who cf"><b>Gabriela Ríos García</b><a href="mailto:gabriela.rg@tec.mx">gabriela.rg@tec.mx</a></div>
+      <div class="who cf"><b>Miguel Ángel Castro Morales</b><a href="mailto:m.castro@tec.mx">m.castro@tec.mx</a></div>
+      <div class="who cf"><b>Pablo Salazar Rojo</b><a href="mailto:pablo.salazar@tec.mx">pablo.salazar@tec.mx</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<main id="v-cr" hidden>
+<section class="band carbon crhero">
+  <div class="stripes" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap">
+    <div>
+      <div class="kick"><i></i>Industrias creativas</div>
+      <p class="tagline disp">Economía naranja</p>
+      <h1>Crece más rápido que la economía y se financia peor.</h1>
+      <p style="color:#C9CBD0;font-size:17px">Las empresas creativas tienen su valor en ideas, marcas, catálogos y audiencias. Es justo el tipo de activo que más le cuesta entender a un inversionista tradicional, y donde FR1 puede hacer la diferencia.</p>
+      <div class="cta"><a class="btn" href="#influencers">Estudio Influencers+</a><a class="btn ghost" href="#inicio">Volver a FR1</a></div>
+    </div>
+    <div class="gauge"><div class="in cf">
+      <h3>Cultura en México, 2025</h3>
+      <p class="big2 disp">2.7%<small> del PIB</small></p>
+      <h3>Crecimiento real en 2025</h3>
+      <div class="gb"><span>Sector cultural</span><div class="tr"><div class="fl" style="width:100%"></div></div><b>+1.7%</b></div>
+      <div class="gb"><span>Economía de México</span><div class="tr"><div class="fl t" style="width:35%"></div></div><b>+0.6%</b></div>
+      <p class="note">913 mil millones de pesos. Fuente: INEGI, Cuenta Satélite de la Cultura de México 2025.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="band carbon" style="padding-top:0;margin-top:-2px">
+  <div class="wrap">
+    <div class="grid">
+      <div class="blk a">
+        <h3 class="disp">Qué son</h3>
+        <p>La economía naranja, como la nombró el BID, reúne las actividades que convierten ideas en bienes y servicios cuyo valor depende de su propiedad intelectual.</p>
+        <ul class="tags"><li>Artes y patrimonio</li><li>Editorial</li><li>Audiovisual</li><li>Música y conciertos</li><li>Diseño y moda</li><li>Publicidad</li><li>Videojuegos</li><li>Contenidos digitales</li><li>Artesanías</li></ul>
+      </div>
+      <div class="blk b">
+        <h3 class="disp">Su peso en el mundo</h3>
+        <div class="nums">
+          <div class="num"><b>US$1.4 bn</b><span>exportaciones de servicios creativos en 2022, 29% más que en 2017</span></div>
+          <div class="num"><b>19%</b><span>de las exportaciones mundiales de servicios; hace una década era 12%</span></div>
+          <div class="num"><b>US$0.7 bn</b><span>exportaciones de bienes creativos en 2022 (713 mil millones)</span></div>
+        </div>
+        <p style="margin:0">«bn» son billones en español: millones de millones de dólares. Fuente: UNCTAD, Creative Economy Outlook 2024.</p>
+      </div>
+      <div class="blk c">
+        <h3 class="disp">América Latina</h3>
+        <div class="nums">
+          <div class="num"><b>2.2%</b><span>del PIB regional, con cerca de 1.9 millones de empleos</span></div>
+          <div class="num"><b>~1%</b><span>de las exportaciones creativas del mundo</span></div>
+        </div>
+        <p style="margin:0">Hay talento y activos, pero el financiamiento de activos intangibles sigue siendo limitado (BID y BID Invest).</p>
+      </div>
+      <div class="blk d">
+        <h3 class="disp">La situación en México</h3>
+        <div class="nums">
+          <div class="num"><b>$913 mil M</b><span>pesos de PIB cultural en 2025</span></div>
+          <div class="num"><b>1.43 M</b><span>puestos de trabajo en 2024, 3.5% del total</span></div>
+        </div>
+        <div class="stk" role="img" aria-label="Composición del PIB cultural 2025: artesanías 18.9%, contenidos digitales e internet 17.8%, otras áreas 63.3%"><div style="width:18.9%;background:var(--anod)"></div><div style="width:17.8%;background:var(--brush),var(--ti)"></div><div style="width:63.3%;background:#2A2D33"></div></div>
+        <div class="legend"><span><i style="background:var(--orange)"></i>Artesanías 18.9%</span><span><i style="background:#B4B9BF"></i>Contenidos digitales e internet 17.8%</span><span><i style="background:#2A2D33;box-shadow:inset 0 0 0 1px #4A4E55"></i>Otras áreas 63.3%</span></div>
+        <p style="margin:0">Música y conciertos están entre las áreas que más crecen. El BID señala que el financiamiento ligado a intangibles es una de las principales barreras de los emprendimientos creativos en México.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ti-band">
+  <div class="wrap">
+    <div class="kick"><i></i>Por qué FR1</div>
+    <h2>Lo que una empresa creativa necesita para levantar capital.</h2>
+    <div class="why">
+      <div><span class="n disp">01</span><b>Valuar lo intangible</b><span>Catálogos, marcas, derechos y audiencias se pueden valuar y explicar con el rigor que pide un inversionista.</span></div>
+      <div><span class="n disp">02</span><b>Economía de cada proyecto</b><span>Ordenamos la estrategia de negocios con ingresos por hits, temporadas y regalías hasta tener unit economics claros.</span></div>
+      <div><span class="n disp">03</span><b>Los inversionistas adecuados</b><span>Experiencia en estrategia de marca, contenido y venture capital para llegar a family offices, fondos y corporativos con interés creativo.</span></div>
+      <div><span class="n disp">04</span><b>Estructuras de fondeo</b><span>Regalías, preventas, coproducción o financiamiento colectivo, con lectura regulatoria de cada vehículo.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band carbon inf" id="influencers">
+  <div class="wrap">
+    <div class="kick"><i></i>Industrias creativas · Estudio</div>
+    <h2><span class="disp">Influencers<span class="plus">+</span></span><br>Cómo un influencer mueve a la gente de saber a comprar.</h2>
+    <p class="lead">Estamos haciendo un estudio para entender la relación entre los influencers y su capacidad de generar awareness, consideración, prueba y compra de experiencias, principalmente de entretenimiento y hospitalidad.</p>
+    <div class="fun" aria-label="Etapas que mide el estudio">
+      <div style="background:#C9CED4">Awareness<span>Me entero</span></div>
+      <div style="background:#E2B08F">Consideración<span>Lo quiero vivir</span></div>
+      <div style="background:#FF8A4F">Prueba<span>Voy por primera vez</span></div>
+      <div style="background:var(--anod)">Compra<span>Reservo y regreso</span></div>
+    </div>
+
+    <div class="box">
+      <h3 class="disp">Los influencers en México y América Latina</h3>
+      <div class="nums">
+        <div class="num"><b>US$32.6 mil M</b><span>mercado mundial de marketing de influencers en 2025; eran US$24 mil M en 2024</span></div>
+        <div class="num"><b>#2</b><span>México es el segundo mercado de América Latina, después de Brasil; se proyectan US$328 M en 2027</span></div>
+        <div class="num"><b>86%</b><span>de los creadores en México son nano y micro influencers</span></div>
+        <div class="num"><b>66%</b><span>de los consumidores mexicanos dice haber comprado por recomendación de un influencer</span></div>
+      </div>
+      <p style="margin:0">Todavía no hay una medición oficial de cuánto dinero mueve el sector en México: la AVE, el CIM e IAB México planean identificar a las empresas que participan durante 2027. Las estimaciones del mercado de creadores van de 300 a 480 millones de dólares, con más de 3.3 millones de creadores activos.</p>
+    </div>
+
+    <div class="box">
+      <h3 class="disp">Quién es quién en el ecosistema</h3>
+      <div class="eco">
+        <div class="node"><b>Cliente</b><span>Hotel, restaurante, venue, promotora de conciertos o destino</span></div>
+        <div class="node"><b>Agencia de medios o RP</b><span>Diseña la campaña y elige a los creadores</span></div>
+        <div class="node"><b>Agencia de representación</b><span>Maneja la agenda, las tarifas y los contratos del talento</span></div>
+        <div class="node hub"><b>Influencer</b><span>Crea la cobertura con su voz y su credibilidad</span></div>
+        <div class="node"><b>Plataformas</b><span>Instagram, TikTok, YouTube: su algoritmo decide el alcance</span></div>
+        <div class="node"><b>Audiencia</b><span>La comunidad que ve, comenta, comparte y decide ir</span></div>
+      </div>
+      <div class="loop"><b>↺ Regreso al cliente</b>Visitas, reservas y boletos vendidos: lo que el estudio quiere poder medir.</div>
+      <div class="side">
+        <div><b>Herramientas de medición y afiliados</b>Códigos de descuento, ligas rastreables y analítica que conectan el contenido con la venta.</div>
+        <div><b>Marcos de la industria</b>Asociaciones como IAB México y reglas de transparencia sobre contenido patrocinado.</div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="qhead"><h3 class="disp" style="margin:0">15 preguntas para la entrevista</h3><button class="copy" id="copyq" type="button">Copiar preguntas</button></div>
+      <ol class="qs" id="qs">
+        <li>¿Cuál es tu área de influencia: temas, plataformas y ciudades o regiones?</li>
+        <li>¿Cuáles son los temas que más te gusta tratar y por qué?</li>
+        <li>¿Quién es tu audiencia: edad, ciudad, intereses y estilo de vida?</li>
+        <li>¿De qué tamaño es tu audiencia digital en cada plataforma y cómo ha crecido en el último año?</li>
+        <li>¿Qué tipo de contenido genera más interacción con tu comunidad?</li>
+        <li>¿Quién es tu cliente ideal para hacer coberturas especiales?</li>
+        <li>¿Qué coberturas has hecho, principalmente de entretenimiento y hospitalidad?</li>
+        <li>¿Cómo te ha ido en esas coberturas? ¿Cuál fue la mejor y por qué funcionó?</li>
+        <li>¿Cómo mides los resultados: alcance, interacción, clics, códigos de descuento, reservas o ventas?</li>
+        <li>¿Has podido ligar alguna cobertura con visitas, reservas o compras concretas? ¿Cómo lo supiste?</li>
+        <li>¿Qué te exigen las marcas y las agencias cuando te contratan?</li>
+        <li>¿Qué te ofrecen a cambio: pago, experiencias, comisión por venta o exclusividad?</li>
+        <li>¿Trabajas con una agencia de representación? ¿Cómo cambia eso tu relación con las marcas?</li>
+        <li>¿Cuál es tu visión de la función de los comunicadores e influencers en campañas personalizadas para clientes de entretenimiento y hospitalidad?</li>
+        <li>¿Qué le recomendarías a la industria de la hospitalidad y el entretenimiento para relacionarse contigo y sacar lo mejor de ti?</li>
+      </ol>
+    </div>
+    <p class="src">Fuentes: <a href="https://influencermarketinghub.com/influencer-marketing-benchmark-report/">Influencer Marketing Hub, Benchmark Report 2025</a> · <a href="https://www.elfinanciero.com.mx/empresas/2025/07/25/mexico-potencia-emergente-del-influencer-marketing/">El Financiero, con datos de Band of Insiders</a> · <a href="https://marketing4ecommerce.mx/estado-marketing-influencers-mexico/">Marketing4eCommerce México</a> · <a href="https://izea.com/resources/how-influencers-are-shaping-consumer-trust-in-mexico/">IZEA, edición México</a> · <a href="https://expansion.mx/mercadotecnia/2026/10/13/cuanto-dinero-llega-influencers-intermediacion-calculo">Expansión, oct. 2026</a></p>
+  </div>
+</section>
+
+<section class="band carbon" style="padding-block:36px 44px">
+  <div class="wrap">
+    <div class="cta" style="margin:0 0 6px"><a class="btn" href="#contacto">Hablemos de tu proyecto creativo</a><a class="btn ti" href="#inicio">Conoce FR1</a></div>
+    <p class="src">Fuentes: <a href="https://unctad.org/publication/creative-economy-outlook-2024">UNCTAD, Creative Economy Outlook 2024</a> · <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/cultura/CSCM2025_CP.pdf">INEGI, Cuenta Satélite de la Cultura de México 2025</a> · <a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/cultura/CSCM2024_CP.pdf">INEGI, CSCM 2024</a> · <a href="https://publications.iadb.org/publications/spanish/document/impulsando-la-cultura-y-la-creatividad-el-compromiso-del-BID-con-las-industrias-culturales-y-creativas.pdf">BID, industrias culturales y creativas</a> · <a href="https://www.iadb.org/es/blog/ciencia-tecnologia-e-innovacion/diez-claves-para-convertir-industrias-creativas-en-desarrollo-economico-lecciones-desde-mexico">BID, lecciones desde México</a> · <a href="https://idbinvest.org/es/blog/economia-digital/el-legado-del-mundial-para-la-economia-creativa-en-america-latina-y-el-caribe">BID Invest</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <a class="logo" href="#inicio">FR<span>1</span></a>
+    <span>Consultoría en estrategia y fondeo · Ciudad de México</span>
+    <span>Opera bajo la estructura administrativa del Tecnológico de Monterrey</span>
+  </div>
+</footer>
+
+<script>
+{
+const steps=[
+  ["Diagnóstico",["Entender el problema u oportunidad","Validar que el mercado meta sea robusto","Entender el modelo de negocio","Definir necesidad de capital, deuda y socios"]],
+  ["Prospectos de inversionistas",["Scanning de fondos activos por etapa","Fondos con fit para el proyecto","Cómo, cuándo y a quién presentar","Selling points por fondo","Sindicato de fondos para la ronda"]],
+  ["Preparación del material",["Deck para inversionistas","One pager y blurb para correos","Mensajes clave para presentar","Data room inicial"]],
+  ["Presentaciones",["Logística de presentaciones a fondos","Gestión del feedback","Solicitudes de información extra","Respuestas a la medida de cada fondo"]],
+  ["Negociación y cierre",["Condiciones finales con los fondos","Niveles de equity y deuda","Compromisos por escrito de ambas partes"]]
+];
+document.getElementById("steps").innerHTML=steps.map((s,i)=>`<div class="step${i===4?" last":""}"><span class="n disp">0${i+1}</span><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+const svg=document.getElementById("trk");
+const names=["Diagnóstico","Prospectos","Material","Presentaciones","Cierre"];
+const draw=()=>{
+  const bx=svg.parentElement.getBoundingClientRect(),W=Math.round(bx.width),H=Math.round(bx.height);if(!W||!H)return;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
+  const m=Math.max(18,W*.06),x0=m,x1=W-m,top=H*.12,bot=H*.88,mid=(x0+x1)/2;
+  const ys=names.map((_,i)=>bot-(bot-top)*i/4);
+  const lane=(dx,col,w)=>`<path d="M${mid+dx} ${H} C ${mid+dx} ${H*.8}, ${mid-dx} ${H*.62}, ${mid-dx} ${H*.5} S ${mid+dx} ${H*.2}, ${mid+dx} 0" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+  const lw=Math.max(14,W*.05),off=W*.16;
+  let s=`<defs><pattern id="cfp" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#15171B"/><rect width="8" height="8" fill="#1D2025"/><rect x="8" y="8" width="8" height="8" fill="#1D2025"/><path d="M0 4h8M8 12h8" stroke="#25282E" stroke-width="2"/></pattern>
+  <linearGradient id="tig" x1="0" x2="1"><stop offset="0" stop-color="#8C9299"/><stop offset=".45" stop-color="#E2E5E8"/><stop offset="1" stop-color="#7A8088"/></linearGradient>
+  <linearGradient id="ang" x1="0" x2="1"><stop offset="0" stop-color="#E4480C"/><stop offset=".5" stop-color="#FF7A3D"/><stop offset="1" stop-color="#E4480C"/></linearGradient>
+  <radialGradient id="shg" cx=".8" cy="0" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#cfp)"/><rect width="${W}" height="${H}" fill="url(#shg)"/>`;
+  s+=lane(off,"#0B0C0F",lw+10)+lane(-off,"#0B0C0F",lw+10);
+  s+=lane(off,"url(#tig)",lw)+lane(-off,"url(#ang)",lw);
+  s+=`<path d="M${mid} ${H} L ${mid} 0" stroke="#F1EEE8" stroke-width="2" stroke-dasharray="10 12" opacity=".3"/>`;
+  const fs=Math.max(14,Math.min(20,W*.036)),r=Math.max(18,W*.05);
+  ys.forEach((y,i)=>{
+    const last=i===4;
+    s+=`<circle cx="${mid}" cy="${y+3}" r="${r}" fill="#000" opacity=".5"/>`;
+    s+=`<circle cx="${mid}" cy="${y}" r="${r}" fill="${last?"url(#ang)":"#101216"}" stroke="${last?"#FF8A4F":"url(#tig)"}" stroke-width="3"/>`;
+    s+=`<text x="${mid}" y="${y+fs*.36}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-style="italic" font-size="${fs*1.15}" fill="${last?"#101216":"#F1EEE8"}">0${i+1}</text>`;
+    const left=i%2===0,tx=left?mid-r-14:mid+r+14;
+    s+=`<text x="${tx}" y="${y+fs*.35}" text-anchor="${left?"end":"start"}" font-family="Archivo,sans-serif" font-weight="700" font-size="${fs}" fill="#F1EEE8" style="paint-order:stroke;stroke:#15171B;stroke-width:6px">${names[i]}</text>`;
+  });
+  s+=`<text x="${x0}" y="${H-12}" font-family="Archivo,sans-serif" font-size="14" fill="#FF8A4F" style="paint-order:stroke;stroke:#15171B;stroke-width:5px">Estrategia</text>`;
+  s+=`<text x="${x1}" y="${H-12}" text-anchor="end" font-family="Archivo,sans-serif" font-size="14" fill="#C9CED4" style="paint-order:stroke;stroke:#15171B;stroke-width:5px">Fondeo</text>`;
+  svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg.parentElement);window.addEventListener("load",draw);draw();
+
+const vh=document.getElementById("v-home"),vc=document.getElementById("v-cr");
+const links=[...document.querySelectorAll("#links a")];
+const homeLinks=links.filter(a=>!a.classList.contains("chip"));
+const chip=links.find(a=>a.classList.contains("chip"));
+const route=()=>{
+  const h=location.hash.slice(1);
+  const cr=h==="creativas"||h==="influencers";
+  vh.hidden=cr;vc.hidden=!cr;
+  chip.classList.toggle("on",cr);
+  if(cr){homeLinks.forEach(a=>a.classList.remove("on"));chip.scrollIntoView({block:"nearest",inline:"nearest"});if(h==="influencers"){const el=document.getElementById(h);requestAnimationFrame(()=>el.scrollIntoView())}else window.scrollTo(0,0)}
+  else if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+};
+window.addEventListener("hashchange",route);route();
+
+const secs=homeLinks.map(a=>document.querySelector(a.getAttribute("href")));
+const io=new IntersectionObserver(es=>{if(!vh.hidden)es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);homeLinks.forEach((a,j)=>a.classList.toggle("on",j===i));if(i>=0)homeLinks[i].scrollIntoView({block:"nearest",inline:"nearest"})}})},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>s&&io.observe(s));
+const cb=document.getElementById("copyq");
+cb.addEventListener("click",async()=>{const t=[...document.querySelectorAll("#qs li")].map((li,i)=>(i+1)+". "+li.textContent).join("\n");try{await navigator.clipboard.writeText(t);cb.textContent="Copiadas"}catch(e){cb.textContent="No se pudo copiar"}setTimeout(()=>cb.textContent="Copiar preguntas",2000)});
+}
+</script>
+</body>
+</html>
